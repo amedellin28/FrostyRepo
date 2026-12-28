@@ -284,3 +284,30 @@ h2{line-height:1.4;font-size:1.65rem}
 .dev-footer{padding-top:5px}
 @media(max-width:650px){.dev-dialog{padding:16px}.dev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dev-control-line{flex-wrap:wrap}.dev-control-line select{flex:1 1 100%}.dev-control-line .btn{width:100%}.dev-actions .btn{flex:1 1 auto}.result-float{padding:20px 14px 15px}.result-medallion,.roll-die{width:82px;height:82px}.outcome-card{padding:12px}.outcome-top{gap:8px}.title-inner .music-controls{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.result-float,.rolling-die{animation:none!important}}
+
+/* Outcome reveal: the die itself lands on the actual rolled face. */
+.result-float .result-medallion,.result-float .roll-die{
+ width:110px;height:116px;clip-path:polygon(50% 0,97% 28%,97% 74%,50% 100%,3% 74%,3% 28%);
+}
+.result-medallion:after,.roll-die:after{content:"";position:absolute;inset:7px;pointer-events:none;clip-path:inherit;background:
+ linear-gradient(60deg,transparent 49.1%,var(--result-border) 49.6%,var(--result-border) 50.4%,transparent 50.9%),
+ linear-gradient(-60deg,transparent 49.1%,var(--result-border) 49.6%,var(--result-border) 50.4%,transparent 50.9%),
+ linear-gradient(0deg,transparent 24%,var(--result-border) 24.4%,var(--result-border) 25.2%,transparent 25.6%);
+ opacity:.36}
+.result-medallion span,.roll-die span{z-index:1;font-family:'Nightwatch Pixel',monospace;font-size:3rem;text-shadow:2px 2px 0 #101614,-2px -2px 0 var(--result-dark)}
+.result-medallion{animation:die-land .24s ease-out both}
+.result-emblem{display:inline-grid;place-items:center;vertical-align:2px;width:1.3em;height:1.3em;font:bold .86em/1 monospace;border:1px solid var(--result-border);background:var(--result-dark)}
+.result-rule{color:#d6d3be;font-size:.8rem;line-height:1.4;margin:5px 0}
+.result-dismiss{display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:inset 0 0 0 1px #101614}
+.result-dismiss span{font-size:.84em;opacity:.8}
+.result-dismiss:focus-visible,.dev-dialog button:focus-visible,.dev-dialog :is(select,input):focus-visible,.outcome-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.result-float p{overflow-wrap:anywhere}
+.dev-dialog{overscroll-behavior:contain;scroll-padding-block:16px}
+.dev-dialog-head .btn{flex-shrink:0}
+.dev-dialog .small{margin-bottom:8px}
+@keyframes die-land{from{transform:scale(.87);filter:brightness(1.3)}to{transform:scale(1);filter:brightness(1)}}
+@media(max-width:650px){.result-float .result-medallion,.result-float .roll-die{width:86px;height:92px}.result-medallion span,.roll-die span{font-size:2.4rem}}
+@media(prefers-reduced-motion:reduce){.result-medallion{animation:none!important}}
+/* Retain the outcome heading beneath the sticky desktop navigation. */
+.outcome-card{scroll-margin-top:90px}
+@media(max-width:760px){.outcome-card{scroll-margin-top:12px}}
